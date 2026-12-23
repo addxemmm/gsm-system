@@ -42,7 +42,7 @@ if TEST_EXISTS=0 sh "$ROOT/scripts/tag_release.sh" --push > /dev/null 2>&1; then
 no_push
 reset_calls
 sh "$ROOT/scripts/tag_release.sh" --push > /dev/null
-grep -F 'fetch github master --tags' "$CALLS" >/dev/null
+grep -F 'fetch github main --tags' "$CALLS" >/dev/null
 grep -F 'tag -a v2.1.0 -m ' "$CALLS" >/dev/null
 grep -Fx 'push github refs/tags/v2.1.0' "$CALLS" >/dev/null
 reset_calls

@@ -17,7 +17,7 @@ more than feature count. 感谢参与改进 `gsm-system`。这是实验室射频
 
 ## Workflow / 工作流
 
-1. Work on a short-lived branch from `master` (`folk/<topic>` is fine). Keep one
+1. Work on a short-lived branch from `main` (`folk/<topic>` is fine). Keep one
    concern per pull request. 每个 PR 只做一件事。
 2. Make the smallest correct change; prefer the standard library and existing
    patterns. Do not add dependencies without justification.

@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [master, folk/**]
+    branches: [main, folk/**]
   pull_request:
 
 jobs:

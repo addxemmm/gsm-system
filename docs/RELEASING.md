@@ -24,7 +24,7 @@ updates alias `2.1`. Older full-version images and release records remain.
 ## Pipeline / 自动化流程
 
 ```text
-reviewed master commit / master 已审核提交
+reviewed main commit / main 已审核提交
        │
        ├─ dry-run / 可选全流程预检（不上传）
        └─ push vX.Y.Z / 推送版本 tag
@@ -78,12 +78,12 @@ PRs do not receive publication credentials. Visibility is not changed by YAML.
 
 For registry-enforced immutability, configure a Hub immutable-tag rule for full
 versions only, e.g. `^[0-9]+\.[0-9]+\.[0-9]+$`; keep `2.1` mutable. The workflow
-also serializes publication and checks existing artifacts. Protect `master` and
+also serializes publication and checks existing artifacts. Protect `main` and
 `v*` tags against unreviewed changes, force-push and deletion. These account
 settings are separate from the workflow file.
 
 建议 Hub 不可变规则仅匹配三段固定版本，不锁定 2.1 别名；工作流另有串行发布与既有
-产物检查。对 master 和版本 tag 设置审核及禁止强推/删除；账号保护不由 YAML 自动创建。
+产物检查。对 main 和版本 tag 设置审核及禁止强推/删除；账号保护不由 YAML 自动创建。
 [Docker immutable tags](https://docs.docker.com/docker-hub/repos/manage/hub-images/immutable-tags/).
 
 ## Day-to-day release / 后续发版
@@ -92,9 +92,9 @@ settings are separate from the workflow file.
    explicitly approved**. 完成功能、双语文档和日期记录；用户批准升版后才改 VERSION。
    Add matching bilingual `docs/releases/X.Y.Z.md`; the workflow appends it to
    the generated validation/digest record. 同步建立该版本双语说明，工作流将其附到自动摘要与验收记录。
-2. Test, commit, push and merge to `master`. In Actions run release with
+2. Test, commit, push and merge to `main`. In Actions run release with
    `dry_run=true` for full cloud build/tests without uploading.
-   测试提交并进入 master，可先 dry-run 完整云构建验收而不上传。
+   测试提交并进入 main，可先 dry-run 完整云构建验收而不上传。
 3. From a clean checkout of the accepted commit / 在已验收提交的干净工作区：
 
    ```sh
@@ -102,10 +102,10 @@ settings are separate from the workflow file.
    sh scripts/tag_release.sh --push
    ```
 
-   The helper reads **committed** VERSION, verifies master contains the commit,
+   The helper reads **committed** VERSION, verifies main contains the commit,
    and creates/pushes an annotated tag. It never bumps versions or moves tags.
    `GSM_GIT_REMOTE` defaults to `github`.
-   脚本读取已提交 VERSION，确认 master 已含该提交，再推注解 tag；不改版本或移动 tag。
+   脚本读取已提交 VERSION，确认 main 已含该提交，再推注解 tag；不改版本或移动 tag。
 4. Follow Actions → release. Success produces bilingual notes, digest and source
    artifacts. Deployment to the SDR server remains a separate explicit action.
    查看 Actions；成功后生成双语记录、摘要和源码附件，部署到 SDR 仍需单独显式操作。

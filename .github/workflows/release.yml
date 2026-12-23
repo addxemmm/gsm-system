@@ -16,9 +16,9 @@ on:
         required: false
         type: string
       ref:
-        description: 'Dry-run source: master or a full 40-character commit / 预检源码：master 或完整 40 位提交'
+        description: 'Dry-run source: main or a full 40-character commit / 预检源码：main 或完整 40 位提交'
         required: false
-        default: master
+        default: main
         type: string
 
 # Nothing is writable until the final job, and Docker Hub credentials are
@@ -65,8 +65,8 @@ jobs:
             printf 'checkout_ref=%s\ndry_run=false\nrequested_tag=%s\n' \
               "$EVENT_REF_NAME" "$EVENT_REF_NAME" >>"$GITHUB_OUTPUT"
           elif [[ "$EVENT_NAME" == workflow_dispatch && "$INPUT_DRY_RUN" == true ]]; then
-            requested_ref=${INPUT_REF:-master}
-            [[ "$requested_ref" == master || "$requested_ref" =~ ^[0-9a-f]{40}$ ]]
+            requested_ref=${INPUT_REF:-main}
+            [[ "$requested_ref" == main || "$requested_ref" =~ ^[0-9a-f]{40}$ ]]
             printf 'checkout_ref=%s\ndry_run=true\nrequested_tag=\n' \
               "$requested_ref" >>"$GITHUB_OUTPUT"
           elif [[ "$EVENT_NAME" == workflow_dispatch ]]; then
@@ -84,7 +84,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Match tag, VERSION, commit and master / 匹配 tag、VERSION、提交与 master
+      - name: Match tag, VERSION, commit and main / 匹配 tag、VERSION、提交与 main
         id: validate
         shell: bash
         env:
@@ -96,7 +96,7 @@ jobs:
           HUB_REPOSITORY: ${{ vars.DOCKERHUB_IMAGE }}
         run: |
           set -euo pipefail
-          [[ "$DEFAULT_BRANCH" == master ]]
+          [[ "$DEFAULT_BRANCH" == main ]]
           [[ "$HUB_REPOSITORY" =~ ^[a-z0-9]+([._-][a-z0-9]+)*/[a-z0-9]+([._-][a-z0-9]+)*$ ]]
           [[ ${#HUB_REPOSITORY} -le 200 ]]
           [[ "$HUB_REPOSITORY" == addxemmm/gsm-system ]]
@@ -106,8 +106,8 @@ jobs:
           [[ -s "docs/releases/$version.md" ]]
           revision=$(git rev-parse HEAD)
           [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
-          git fetch --no-tags origin refs/heads/master:refs/remotes/origin/master
-          git merge-base --is-ancestor "$revision" refs/remotes/origin/master
+          git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$revision" refs/remotes/origin/main
 
           tag="v$version"
           if [[ "$DRY_RUN" != true ]]; then

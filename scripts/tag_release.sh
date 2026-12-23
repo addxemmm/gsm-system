@@ -14,12 +14,12 @@ tag=v$version
 revision=$(git rev-parse HEAD)
 printf 'Version / 版本: %s\nCommit / 提交: %s\nTag: %s\nRemote / 远端: %s\n' "$version" "$revision" "$tag" "$remote"
 if [ "$mode" = --plan ]; then
-  echo 'Plan only. Commit reviewed VERSION/changes to master, then use --push. / 仅计划，先提交并审核 master，再执行 --push。'
+  echo 'Plan only. Commit reviewed VERSION/changes to main, then use --push. / 仅计划，先提交并审核 main，再执行 --push。'
   exit 0
 fi
 [ -z "$(git status --porcelain)" ] || { echo 'Clean checkout required / 工作区须干净' >&2; exit 1; }
-git fetch "$remote" master --tags
-git merge-base --is-ancestor HEAD "$remote/master" || { echo 'Commit must be merged to master / 提交须已进入 master' >&2; exit 1; }
+git fetch "$remote" main --tags
+git merge-base --is-ancestor HEAD "$remote/main" || { echo 'Commit must be merged to main / 提交须已进入 main' >&2; exit 1; }
 if git show-ref --verify --quiet "refs/tags/$tag"; then
   echo 'Tag already exists; dispatch the existing tag for retry, never move it. / tag 已存在，重试请运行既有 tag，禁止移动。' >&2
   exit 1

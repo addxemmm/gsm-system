@@ -18,7 +18,7 @@ require 'ref:'
 require '[[ "$REQUESTED_TAG" == "$tag" ]]'
 require '[[ -s "docs/releases/$version.md" ]]'
 require 'git show-ref --verify --quiet "refs/tags/$tag"'
-require 'git merge-base --is-ancestor "$revision" refs/remotes/origin/master'
+require 'git merge-base --is-ancestor "$revision" refs/remotes/origin/main'
 require '[[ "$HUB_REPOSITORY" == addxemmm/gsm-system ]]'
 require 'persist-credentials: false'
 
