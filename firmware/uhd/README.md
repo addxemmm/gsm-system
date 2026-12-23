@@ -1,3 +1,5 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 BlackSDR B210mini clone FPGA image (Artix-7), UHD 4.x era.
 Provenance: vendor bundle (B210mini), same file as lte-system
 firmware/uhd/blacksdr-B210mini-clone/usrp_b210_fpga.bin.
