@@ -50,7 +50,7 @@
 
 * 系统架构
 
-  ![gsmsystem](./image/gsmsystem.png)
+  -  ![gsmsystem](../../image/gsmsystem.png)
 
 ### 二. docker镜像部署
 
@@ -290,7 +290,7 @@ ipaddress:8082/sendsms # 向指定imsi设备发送短信
 
 + ifce: 出口网络接口名称，如:
 
-  ![iface](./image/iface.png)
+  -  ![iface](../../image/iface.png)
 
 ##### Response
 
